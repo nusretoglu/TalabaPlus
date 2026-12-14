@@ -30,6 +30,12 @@ Qo‘shimcha: Android 12+ splash-ekran (`core-splashscreen`), edge-to-edge (tizi
 |---|---|---|
 | ![](docs/screenshots/01-debug-light.png) | ![](docs/screenshots/02-debug-dark.png) | ![](docs/screenshots/03-release-light.png) |
 
+Debug va release bir qurilmada yonma-yon (`TalabaPlus` va `TalabaPlus Dev`):
+
+<img src="docs/screenshots/05-app-drawer.png" width="270" alt="Ilovalar ro‘yxati">
+
+Skrinshotlar GitHub Actions'dagi Pixel 7 (API 34) emulyatorida avtomatik olingan.
+
 ## Ishga tushirish
 
 **Android Studio:** File → Open → `TalabaPlus` papkasi → Gradle sinxronlangach Run (Shift+F10).

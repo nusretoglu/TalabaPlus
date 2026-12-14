@@ -51,8 +51,10 @@ jobs:
 
       - name: Kirish animatsiyasi kadrlari (kontakt varag'i)
         if: always()
+        continue-on-error: true
         run: |
           if [ -f ci-output/entrance-debug.mp4 ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
             ffmpeg -loglevel error -y -i ci-output/entrance-debug.mp4 \
               -vf "fps=6,scale=216:-1,tile=10x3" -frames:v 1 ci-output/entrance-frames.png
           fi
