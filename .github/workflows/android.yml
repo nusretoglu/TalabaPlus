@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -48,6 +48,14 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash scripts/ci-screenshots.sh
+
+      - name: Kirish animatsiyasi kadrlari (kontakt varag'i)
+        if: always()
+        run: |
+          if [ -f ci-output/entrance-debug.mp4 ]; then
+            ffmpeg -loglevel error -y -i ci-output/entrance-debug.mp4 \
+              -vf "fps=6,scale=216:-1,tile=10x3" -frames:v 1 ci-output/entrance-frames.png
+          fi
 
       - name: Natijalarni saqlash
         if: always()

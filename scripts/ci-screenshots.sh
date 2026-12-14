@@ -10,10 +10,31 @@ mkdir -p "$OUT"
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "skrinshot: $1"; }
 launch() { adb shell am start -W -n "$1/$ACTIVITY"; }
 
+# Emulyator yangi yuklanganda tizim ilovalari "isn't responding" oynasini chiqarishi mumkin.
+# Skrinshotdan oldin bunday oyna qolmaganiga ishonch hosil qilinadi.
+close_system_dialogs() {
+  for _ in 1 2 3 4 5; do
+    focus=$(adb shell dumpsys window | grep -E 'mCurrentFocus' || true)
+    if echo "$focus" | grep -qiE 'not responding|Application Error'; then
+      echo "Tizim dialogi yopilmoqda: $focus"
+      adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null || true
+      adb shell input keyevent KEYCODE_BACK
+      sleep 2
+    else
+      return 0
+    fi
+  done
+}
+
 adb wait-for-device
-adb shell settings put system accelerometer_rotation 0
-adb shell settings put system user_rotation 0
+adb shell settings put global hide_error_dialogs 1
+adb shell cmd window user-rotation lock 0
 adb shell cmd uimode night no
+
+# Launcher va tizim xizmatlari to'liq ishga tushishi uchun kutish
+adb shell input keyevent KEYCODE_HOME
+sleep 20
+close_system_dialogs
 
 # debug va release yonma-yon o'rnatiladi
 adb install -r app/build/outputs/apk/debug/app-debug.apk
@@ -30,6 +51,7 @@ launch "$PKG.debug"
 wait "$RECORDER" || true
 adb pull /sdcard/entrance.mp4 "$OUT/entrance-debug.mp4" || echo "screenrecord mavjud emas"
 sleep 1
+close_system_dialogs
 shot 01-debug-light
 
 # 2) Hayot sikli: fonga o'tkazib, qaytarish (onPause/onStop -> onStart/onResume)
@@ -44,6 +66,7 @@ adb shell cmd uimode night yes
 sleep 2
 launch "$PKG.debug"
 sleep 3
+close_system_dialogs
 shot 02-debug-dark
 adb shell am force-stop "$PKG.debug"
 adb shell cmd uimode night no
@@ -52,20 +75,23 @@ sleep 2
 # 4) Release yig'ma (debug yorlig'i ko'rinmaydi)
 launch "$PKG"
 sleep 3
+close_system_dialogs
 shot 03-release-light
 
 # 5) Gorizontal holat (kontent aylantiriladi, kesilmaydi)
-adb shell settings put system user_rotation 1
-sleep 3
+adb shell cmd window user-rotation lock 1
+sleep 4
+close_system_dialogs
 shot 04-release-landscape
-adb shell settings put system user_rotation 0
-sleep 2
+adb shell cmd window user-rotation lock 0
+sleep 3
 
 # 6) Ilovalar ro'yxati: ikkala ikonka yonma-yon
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell input swipe 540 2000 540 500 300
 sleep 3
+close_system_dialogs
 shot 05-app-drawer
 
 adb logcat -d -s TalabaPlus:D > "$OUT/logcat-lifecycle.txt"
