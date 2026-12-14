@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TalabaPlus</string>
+    <string name="welcome">Assalomu alaykum, TalabaPlus!</string>
+    <string name="tagline">Talabaning shaxsiy o‘quv yordamchisi: fanlar, baholar, vazifalar va eslatmalar bir joyda.</string>
+    <string name="version_format">Versiya %1$s</string>
+    <string name="device_card_title">Qurilma ma’lumotlari</string>
+    <string name="label_manufacturer">Ishlab chiqaruvchi</string>
+    <string name="label_model">Model</string>
+    <string name="label_api">Android</string>
+    <string name="api_format">API %1$d · Android %2$s</string>
+    <string name="lab_footer">1-laboratoriya · Loyiha skeleti · %1$s yig‘ma</string>
+    <string name="unknown_value">Noma’lum</string>
+    <string name="logo_description">TalabaPlus logotipi</string>
+    <string name="copied">Ekran nomi nusxalandi</string>
+</resources>

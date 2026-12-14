@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tungi mavzu: fon to'q, matn ochiq, kontrast WCAG AA dan past emas -->
+    <color name="surface_bg">#0D1523</color>
+    <color name="surface_card">#162235</color>
+    <color name="text_primary">#EDF1F7</color>
+    <color name="text_secondary">#9DA9BC</color>
+    <color name="outline">#25324A</color>
+    <color name="orbit">#2A3954</color>
+    <color name="badge_bg">#2A4C78</color>
+    <color name="chip_bg">#3A2A10</color>
+    <color name="chip_text">#FFC266</color>
+    <color name="debug_bg">#CCEDF1F7</color>
+</resources>

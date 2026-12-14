@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.TalabaPlus" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_navy</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/brand_orange</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/surface_bg</item>
+        <item name="android:windowBackground">@color/surface_bg</item>
+    </style>
+
+    <style name="Theme.TalabaPlus" parent="Base.Theme.TalabaPlus" />
+
+    <!-- Splash-ekran (Android 12+ API, eski versiyalarda core-splashscreen orqali) -->
+    <style name="Theme.TalabaPlus.Starting" parent="Theme.SplashScreen.IconBackground">
+        <item name="windowSplashScreenBackground">@color/surface_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/brand_navy</item>
+        <item name="postSplashScreenTheme">@style/Theme.TalabaPlus</item>
+    </style>
+
+    <style name="TextAppearance.TalabaPlus.Label" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.TalabaPlus.Value" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

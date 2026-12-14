@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brend ranglari (universitet uslubi: to'q ko'k + to'q sariq) -->
+    <color name="brand_navy">#1F3A5F</color>
+    <color name="brand_navy_light">#9DC0EA</color>
+    <color name="brand_orange">#F39200</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Kunduzgi mavzu -->
+    <color name="surface_bg">#F5F7FB</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#14213D</color>
+    <color name="text_secondary">#566173</color>
+    <color name="outline">#E2E7EF</color>
+    <color name="orbit">#D5DCE8</color>
+    <color name="badge_bg">#1F3A5F</color>
+    <color name="chip_bg">#FFF1DB</color>
+    <color name="chip_text">#7F4500</color>
+    <color name="debug_bg">#CC14213D</color>
+</resources>

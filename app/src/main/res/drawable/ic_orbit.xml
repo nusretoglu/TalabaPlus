@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logotip atrofidagi ikki halqa va ularda harakatlanuvchi nuqtalar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="176dp"
+    android:height="176dp"
+    android:viewportWidth="176"
+    android:viewportHeight="176">
+    <path
+        android:pathData="M4,88a84,84 0,1 0,168 0a84,84 0,1 0,-168 0Z"
+        android:strokeColor="@color/orbit"
+        android:strokeWidth="1" />
+    <path
+        android:pathData="M18,88a70,70 0,1 0,140 0a70,70 0,1 0,-140 0Z"
+        android:strokeAlpha="0.6"
+        android:strokeColor="@color/orbit"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="@color/brand_orange"
+        android:pathData="M84,4a4,4 0,1 0,8 0a4,4 0,1 0,-8 0Z" />
+    <path
+        android:fillColor="@color/badge_bg"
+        android:pathData="M35.5,137.5a3,3 0,1 0,6 0a3,3 0,1 0,-6 0Z" />
+</vector>
