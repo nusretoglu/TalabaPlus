@@ -26,6 +26,9 @@ close_system_dialogs() {
   done
 }
 
+# Pastki qism (natijalar jadvali) ko'rinishi uchun ekranni suradi
+scroll_down() { adb shell input swipe 540 1900 540 500 500; sleep 2; }
+
 adb wait-for-device
 adb shell settings put global hide_error_dialogs 1
 adb shell cmd window user-rotation lock 0
@@ -53,6 +56,8 @@ adb pull /sdcard/entrance.mp4 "$OUT/entrance-debug.mp4" || echo "screenrecord ma
 sleep 1
 close_system_dialogs
 shot 01-debug-light
+scroll_down
+shot 01b-debug-light-scrolled
 
 # 2) Hayot sikli: fonga o'tkazib, qaytarish (onPause/onStop -> onStart/onResume)
 adb shell input keyevent KEYCODE_HOME
@@ -68,6 +73,8 @@ launch "$PKG.debug"
 sleep 3
 close_system_dialogs
 shot 02-debug-dark
+scroll_down
+shot 02b-debug-dark-scrolled
 adb shell am force-stop "$PKG.debug"
 adb shell cmd uimode night no
 sleep 2

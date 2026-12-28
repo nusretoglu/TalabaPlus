@@ -9,8 +9,21 @@
     <string name="label_model">Model</string>
     <string name="label_api">Android</string>
     <string name="api_format">API %1$d · Android %2$s</string>
-    <string name="lab_footer">1-laboratoriya · Loyiha skeleti · %1$s yig‘ma</string>
+    <string name="lab_footer">2-laboratoriya · Ma’lumotlar modeli · %1$s yig‘ma</string>
     <string name="unknown_value">Noma’lum</string>
     <string name="logo_description">TalabaPlus logotipi</string>
     <string name="copied">Ekran nomi nusxalandi</string>
+
+    <!-- L2: talaba kartochkasi va natijalar -->
+    <string name="student_card_title">Talaba</string>
+    <string name="student_summary">%1$s %2$s, %3$d yosh, o‘rtacha ball: %4$s</string>
+    <string name="student_summary_note">O‘rtacha ball: dastlabki 3 fanning oddiy o‘rtachasi. Ballar va yosh namunaviy.</string>
+    <string name="student_details">Kurs: %1$d\nGuruh: %2$s\nTelefon: %3$s</string>
+    <string name="phone_missing">ko‘rsatilmagan</string>
+    <string name="result_card_title">Kreditli o‘rtacha ball</string>
+    <string name="result_values">Vaznli o‘rtacha: %1$s\n5 ballik tizimda: %2$s\n4.0 shkalada: %3$s</string>
+    <string name="result_invalid">Noto‘g‘ri kiritilgan qiymatlar: %1$d (0 ball deb olindi)</string>
+    <string name="result_scholarship">Stipendiya: %1$s</string>
+    <string name="yes">ha</string>
+    <string name="no">yo‘q</string>
 </resources>
