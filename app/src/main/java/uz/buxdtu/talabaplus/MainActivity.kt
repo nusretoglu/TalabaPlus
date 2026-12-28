@@ -134,15 +134,18 @@ class MainActivity : AppCompatActivity() {
     private fun applyWindowInsets() {
         val basePadding = binding.content.paddingTop
         val debugMargin = resources.getDimensionPixelSize(R.dimen.space_12)
+        // Debug yorlig'i oxirgi qatorni yopib qo'ymasligi uchun qo'shimcha joy
+        val debugSpace = if (BuildConfig.DEBUG) resources.getDimensionPixelSize(R.dimen.space_32) else 0
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
+            // Yuqori inset ildizda: surilgan kontent holat paneli ostiga kirmaydi
+            binding.root.updatePadding(top = bars.top)
             binding.content.updatePadding(
                 left = basePadding + bars.left,
-                top = basePadding + bars.top,
                 right = basePadding + bars.right,
-                bottom = basePadding + bars.bottom,
+                bottom = basePadding + bars.bottom + debugSpace,
             )
             binding.tvDebugScreen.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 rightMargin = debugMargin + bars.right

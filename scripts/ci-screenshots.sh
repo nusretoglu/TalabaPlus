@@ -84,6 +84,8 @@ launch "$PKG"
 sleep 3
 close_system_dialogs
 shot 03-release-light
+scroll_down
+shot 03b-release-light-scrolled
 
 # 5) Gorizontal holat (kontent aylantiriladi, kesilmaydi)
 adb shell cmd window user-rotation lock 1

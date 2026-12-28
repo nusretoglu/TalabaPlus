@@ -4,7 +4,27 @@ Talabaning shaxsiy o‘quv yordamchisi: fanlar ro‘yxati, baholar va GPA hisobl
 
 Loyiha «Mobil qurilmalarni dasturlash» fani davomida 15 ta laboratoriya ishida bosqichma-bosqich yaratiladi. Har bir laboratoriya ilovaga yangi modul qo‘shadi, natija Git'da `L1`, `L2` ... teglari bilan saqlanadi.
 
-## Joriy holat: L1, loyiha skeleti
+## Joriy holat: L2, ma’lumotlar modeli va GPA
+
+Bajarilgan topshiriq darajasi: **3 (murakkab)**.
+
+| Talab | Amalga oshirilgan joy |
+|---|---|
+| `Talaba` (nullable `telefon`) va `Fan` data class'lari | `model/Models.kt` |
+| Yosh, 3 ta fanning oddiy o‘rtachasi | `util/GpaCalculator.kt`, `MainActivity.kt` |
+| 4 ta fan uchun vaznli o‘rtacha: Σ(ball × kredit) / Σkredit | `GpaCalculator.vaznliOrtacha` |
+| `toIntOrNull()` va `?:` bilan xavfsiz o‘girish, noto‘g‘ri qiymatlar soni | `GpaCalculator.ballgaOgir`, `MainActivity.bindResults` |
+| Stipendiya sharti (`STIP_CHEGARA = 71`, `MIN_OTISH = 60`) | `GpaCalculator.stipendiyaBormi` |
+| 4.0 shkala, `coerceIn(0.0, 4.0)` | `GpaCalculator.tortBallik` |
+| `padEnd` bilan jadval: ekranda va Logcat'da | `GpaCalculator.jadval` |
+
+Tug‘ilgan yil va ballar namunaviy. `"9O"` qiymati noto‘g‘ri kiritishni ko‘rsatish uchun ataylab qo‘yilgan.
+
+| Talaba kartochkasi | Natijalar | Tungi mavzu |
+|---|---|---|
+| ![](docs/screenshots/L2/03-release-light.png) | ![](docs/screenshots/L2/03b-release-light-scrolled.png) | ![](docs/screenshots/L2/02b-debug-dark-scrolled.png) |
+
+## L1, loyiha skeleti
 
 Bajarilgan topshiriq darajasi: **3 (murakkab)**. U 1 va 2-daraja talablarini ham o‘z ichiga oladi.
 
@@ -61,7 +81,7 @@ Kotlin 2.0 · Android Gradle Plugin 8.7 · Gradle 8.11 (Kotlin DSL, version cata
 | # | Laboratoriya | Ilovaga qo‘shiladigan imkoniyat | Holat |
 |---|---|---|---|
 | L1 | Muhit va loyiha | Loyiha skeleti, mavzu, ikonka, debug/release, CI | bajarildi |
-| L2 | O‘zgaruvchilar | Fan va baho modellari, GPA hisoblash formulasi | rejada |
+| L2 | O‘zgaruvchilar | Fan va baho modellari, GPA hisoblash formulasi | bajarildi |
 | L3 | Shart va sikl | Baholarni harfli shkalaga o‘girish, semestr bo‘yicha jamlash | rejada |
 | L4 | UI elementlar | Fan qo‘shish formasi: matn maydonlari, tugmalar, tanlovlar | rejada |
 | L5 | Layoutlar | Bosh sahifa va fan kartochkalari maketi, turli ekran o‘lchamlari | rejada |
